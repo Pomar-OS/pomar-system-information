@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Informações do Sistema
+Name[en]=System Information
+GenericName=Relatório do Sistema
+Comment=Ver o hardware, a rede e o software deste computador
+Exec=macbook-infosistema
+Icon=hwinfo
+Terminal=false
+Categories=System;Monitor;Qt;
+Keywords=sistema;hardware;relatório;informações;usb;pci;memória;processador;série;drivers;fontes;aplicativos;kinfocenter;
+StartupWMClass=macbook-infosistema
