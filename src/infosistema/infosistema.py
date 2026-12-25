@@ -1911,7 +1911,7 @@ class InfoSistema(QMainWindow):
         def acao(menu, nome, atalho, f, marcavel=False):
             a = QAction(nome, self)
             if atalho:
-                a.setShortcut(QKeySequence(atalho))
+                a.setShortcuts([QKeySequence(x) for x in (atalho if isinstance(atalho, (list, tuple)) else [atalho])])
             if marcavel:
                 a.setCheckable(True)
             a.triggered.connect(f)
@@ -1925,7 +1925,7 @@ class InfoSistema(QMainWindow):
         acao(m, 'Fechar', 'Ctrl+W', self.close)
         acao(m, f'Sair de {titulo_app()}', 'Ctrl+Q', self.close)
         m = self.menuBar().addMenu('Editar')
-        acao(m, 'Copiar', 'Ctrl+C', self.copiar)
+        acao(m, 'Copiar', ['Ctrl+C', 'Ctrl+Insert'], self.copiar)
         acao(m, 'Copiar Caminho da Seção', 'Ctrl+Alt+Shift+C', self.copiar_caminho)
         acao(m, 'Selecionar Tudo', 'Ctrl+A', self.selecionar_tudo)
         m.addSeparator()
